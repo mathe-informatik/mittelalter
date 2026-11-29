@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flucht aus Burg Falkenstein</title>
+<style>
+:root{--bg:#04070d;--pan:#0c141f;--line:#1c3047;--g:#39ff88;--a:#ffc857;--r:#ff5470;--t:#e6eef7;--m:#8da2b8}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(circle at 20% 10%,#0b1a2e,#04070d 60%);color:var(--t);font:17px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:100vh}
+#app{max-width:780px;margin:0 auto;padding:12px;padding-top:max(12px,env(safe-area-inset-top));min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:19px;margin:4px 0;color:var(--g);cursor:pointer;user-select:none;letter-spacing:.05em}
+h2{margin:6px 0}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--a);font-size:15px;display:inline-block}
+.chip.lowo{color:var(--r);border-color:var(--r);animation:bk 1s steps(2) infinite}
+@keyframes bk{50%{opacity:.3}}
+.hide{display:none!important}
+.term{background:#02060a;border:1px solid var(--g);border-radius:10px;padding:16px;box-shadow:0 0 24px #39ff8830;color:var(--g);min-height:260px}
+.term .l{margin:4px 0;white-space:pre-wrap}.term .r{color:var(--r)}.term .a{color:var(--a)}
+input{font:700 22px ui-monospace,Menlo,monospace;background:#02060a;color:var(--g);border:1px solid var(--g);border-radius:8px;padding:10px;width:min(260px,100%)}
+button{font:700 17px ui-monospace,Menlo,monospace;padding:10px 18px;border-radius:8px;border:1px solid var(--g);background:#0b2a1a;color:var(--g);cursor:pointer}
+button:disabled{opacity:.35}
+button.alt{border-color:var(--m);background:#101a26;color:var(--m)}
+.how{background:var(--pan);border:1px solid var(--a);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px}
+.how b{color:var(--a)}
+.tk{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.th{color:var(--a);font-size:16px}
+.q{font-size:21px;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.temp{height:14px;border-radius:7px;background:#1a2733;overflow:hidden;margin:6px 0}
+.temp i{display:block;height:100%;background:linear-gradient(90deg,var(--r),var(--a),var(--g));transition:width .8s}
+.cap{background:#0f1d2b;border:1px solid var(--a);border-radius:10px;padding:14px 18px;margin:10px 0}
+.big{font-size:54px;text-align:center}
+.ov2{position:fixed;inset:0;z-index:90;background:#000a;display:flex;flex-direction:column;justify-content:center;padding:20px;color:var(--r);overflow:hidden;font-size:17px}
+.ov2.ok{color:var(--g);background:#000d}
+.hkt{font-size:28px;text-align:center;font-weight:700;margin-bottom:12px;animation:gl .4s infinite}
+.hkm{text-align:center;font-size:19px;margin-top:14px;color:var(--a)}
+#hkl{white-space:pre-wrap;word-break:break-all;line-height:1.5}
+#snd{position:fixed;right:10px;bottom:10px;z-index:95;padding:6px 12px;font-size:20px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;background:repeating-linear-gradient(0deg,#0000 0 2px,#0000002e 3px)}
+.bar{position:fixed;left:0;right:0;height:5px;background:#39ff8833;z-index:98;pointer-events:none;animation:bar 5s linear infinite}
+@keyframes bar{from{top:-5px}to{top:100%}}
+@keyframes fl1{0%,94%,100%{transform:none;filter:none}96%{transform:translateX(-4px);filter:hue-rotate(40deg)}}
+@keyframes fl2{0%,88%,100%{transform:none;filter:none}90%{transform:translate(-7px,1px) skewX(4deg);filter:hue-rotate(120deg) saturate(2)}93%{transform:translate(6px,-1px);filter:invert(.15)}}
+@keyframes gl{0%,100%{transform:none;text-shadow:none}20%{transform:translate(-8px,2px) skewX(6deg);text-shadow:3px 0 #f0f,-3px 0 #0ff}40%{transform:translate(8px,-2px) skewX(-6deg)}60%{transform:translate(-5px,0);text-shadow:-3px 0 #f0f,3px 0 #0ff}80%{transform:translate(5px,2px)}}
+body.l1 #app{animation:fl1 6s infinite}
+body.l2 #app{animation:fl2 3s infinite}
+body.dmg #app{animation:fl2 1.6s infinite}
+body.hk #app{animation:gl .35s infinite}
+body.gl #app{animation:gl .5s 3}
+body.gl{pointer-events:none}
+h1.gt,.term.gt{text-shadow:3px 0 #f0f,-3px 0 #0ff;transform:translateX(3px)}
+
+/* Raum / Kapsel (Vogelperspektive) */
+#scene{position:relative;z-index:0;isolation:isolate;container-type:inline-size;width:100%;aspect-ratio:3/2;margin:10px auto;border:2px solid var(--rc,var(--g));border-radius:12px;overflow:hidden;box-shadow:0 0 22px #39ff8826;background:conic-gradient(#0b1826 25%,#0e1e2f 0 50%,#0b1826 0 75%,#0e1e2f 0) 0 0/13.333% 20%;user-select:none;-webkit-user-select:none}
+#scene.fl{animation:fli 1.4s steps(1)}
+@keyframes fli{0%{opacity:.05}10%{opacity:.8}18%{opacity:.1}30%{opacity:.9}38%{opacity:.2}55%{opacity:1}100%{opacity:1}}
+.wl{position:absolute;left:0;right:0;top:0;height:14%;background:linear-gradient(#1a2d42,#142437);border-bottom:3px solid var(--rc,var(--g));z-index:1}
+.rl{position:absolute;left:10px;top:6px;font-size:13px;color:var(--rc,var(--g));z-index:600}
+.ob{position:absolute;display:flex;align-items:center;justify-content:center;font-size:var(--s,4cqw);line-height:1;border-radius:.3em}
+.ob.tbl{background:linear-gradient(#7a5230,#5e3d22);border:2px solid #3b2514;box-shadow:0 .6cqw 0 #0008}
+.ob.shf{background:repeating-linear-gradient(90deg,#4a3320 0 7px,#3a2819 7px 9px);border:2px solid #2a1c10;box-shadow:0 .6cqw 0 #0008}
+.ob.chs{background:linear-gradient(#7b4f27,#5e3b1c);border:2px solid #c9a227;box-shadow:0 .6cqw 0 #0008}
+.ob.cab{background:linear-gradient(#3b5168,#2c4054);border:2px solid #5d7a94;box-shadow:0 .6cqw 0 #0008}
+.ob.rug{background:repeating-radial-gradient(circle,#6e1c2b 0 7px,#521421 7px 14px);border:2px dashed #c9a227;border-radius:1.2em;opacity:.75}
+.ob.dec{background:#0d1a28;border:2px solid #2b4560}
+.ob.door{background:#1d2b3a;border:2px solid var(--rc,var(--g));border-radius:.4em}
+.ob .bd{position:absolute;top:-.5em;right:-.3em;font-size:.6em;z-index:2}
+.ob.glow{animation:gw 2s ease-in-out infinite}
+@keyframes gw{50%{filter:drop-shadow(0 0 6px var(--a))}}
+#dark{position:absolute;inset:0;z-index:500;pointer-events:none}
+/* Strichmännchen */
+.fig{position:absolute;width:6.5cqw;transform:translate(-50%,-100%);color:#ff6a00}
+.fig::after{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:7%;background:#0007;border-radius:50%}
+.fig svg{display:block;width:100%;overflow:visible}
+.fig .fb{transform-origin:50% 100%;animation:br 3s ease-in-out infinite}
+.fig .ar{transform-origin:50px 56px}.fig .lg{transform-origin:50px 92px}.fig .hd{transform-origin:50px 42px}.fig .mo{transform-origin:50px 33px}
+.fig .tk{display:none}
+.fig.du .fc{display:none}.fig.dl .fc{transform:translateX(-9px)}.fig.dr .fc{transform:translateX(9px)}
+.fig.walk .fb{animation:bob .2s ease-in-out infinite alternate}
+.fig.walk .lg.a,.fig.walk .ar.b{animation:sw .4s ease-in-out infinite alternate}
+.fig.walk .lg.b,.fig.walk .ar.a{animation:sw .4s ease-in-out infinite alternate-reverse}
+.fig.think .tk{display:block}.fig.think .ar.b{display:none}
+.fig.think .hd{animation:tl 1.8s ease-in-out infinite alternate}
+.fig.look .hd{animation:lk 2s ease-in-out infinite}
+.fig.cheer .fb{animation:jp .45s ease-in-out infinite}
+.fig.cheer .ar.a{transform:rotate(150deg)}.fig.cheer .ar.b{transform:rotate(-150deg)}
+.fig.cheer .mo{fill:currentColor}
+.fig.sad .fb{animation:shk .15s 6}
+.fig.sad .hd{transform:translateY(6px) rotate(8deg)}.fig.sad .mo{transform:scaleY(-1)}
+.fx{position:absolute;left:50%;top:-24%;font-size:3.2cqw;line-height:1;white-space:nowrap;animation:fxp .8s ease-in-out infinite alternate;z-index:2}
+@keyframes sw{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+@keyframes bob{to{transform:translateY(-3px)}}
+@keyframes br{50%{transform:scaleY(1.025)}}
+@keyframes jp{50%{transform:translateY(-16px)}}
+@keyframes tl{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes lk{0%,100%{transform:translateX(0)}30%{transform:translateX(-8px)}70%{transform:translateX(8px)}}
+@keyframes shk{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes fxp{from{transform:translate(-50%,0);opacity:.5}to{transform:translate(-50%,-6px);opacity:1}}
+#ctl{display:flex;gap:18px;justify-content:center;align-items:center;margin:6px 0}
+#dp{display:grid;grid-template:repeat(2,54px)/repeat(3,62px);gap:6px;grid-template-areas:". u ." "l d r"}
+#dp button{font-size:24px;padding:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#dp [data-d=u]{grid-area:u}#dp [data-d=l]{grid-area:l}#dp [data-d=d]{grid-area:d}#dp [data-d=r]{grid-area:r}
+#ctl #act{font-size:17px;min-height:60px}
+#say{min-height:3em;color:var(--r);text-align:center;font-size:16px}
+#say.good{color:var(--g)}
+#modal{position:fixed;inset:0;z-index:80;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
+#modal .box{background:var(--pan);border:1px solid var(--a);border-radius:14px;padding:16px 18px;max-width:540px;width:100%;box-shadow:0 0 30px #0008}
+#mmsg,#rmsg{min-height:1.5em;color:var(--r);margin-top:8px}
+
+:root{--bg:#1a120b;--pan:#2b1e13;--line:#6b4d2e;--g:#e8c872;--a:#f0a030;--r:#e0675c;--t:#f3e6c8;--m:#b9a27a}
+html,body{background:radial-gradient(circle at 20% 10%,#3a2615,#140d07 65%);font-family:Georgia,'Palatino Linotype',serif}
+h1,button,input,.chip,.term{font-family:Georgia,'Palatino Linotype',serif}
+body::after,.bar{display:none}
+.term{background:#2a1d10;border-color:#a47a3a;box-shadow:0 0 24px #e8c87226}
+button{background:#4a3018;border-color:#c9a227;color:#f3e6c8}
+button.alt{background:#2b1e13;border-color:#8a6a40;color:#e8d8b4}
+input{background:#1d140b}
+#scene{background:conic-gradient(#3b3026 25%,#453829 0 50%,#3b3026 0 75%,#453829 0) 0 0/13.333% 20%;box-shadow:0 0 22px #f0a03030}
+.wl{background:repeating-linear-gradient(90deg,#5a5047 0 38px,#4b423a 38px 40px)}
+.ob.cab{background:linear-gradient(#6a6258,#4a443c);border-color:#8d8478}
+.ob.dec{background:#2a2118;border-color:#6b4d2e}
+.ob.door{background:#4a2c14}
+.ob.rug{background:repeating-radial-gradient(circle,#7a2a2a 0 7px,#5e1f1f 7px 14px)}
+</style></head><body>
+
+<button id="snd" class="hide">🔊</button>
+<div id="hk" class="ov2 hide"></div>
+<div id="modal" class="hide"></div>
+<div id="app">
+ <div class="top"><h1 id="h">🏰 Burg Falkenstein</h1><span><span class="chip hide" id="o2"></span> <span class="chip hide" id="clock"></span></span></div>
+
+ <div id="intro"><div class="term" id="term"><button id="tap">📜 Schriftrolle öffnen (Ton an)</button></div>
+  <p id="ask" class="hide"><span style="color:var(--g)">&gt; Wählt euer Wappen:</span><br><span id="teams"></span></p></div>
+
+ <div id="main" class="hide">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="chip" id="roomc"></span><span class="chip" id="lives"></span></div>
+  <div id="scene"></div>
+  <div id="say"></div>
+  <div id="ctl"><div id="dp"><button data-d="u">▲</button><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div><button id="act">🔍 Untersuchen</button></div>
+  <div class="how"><b>So geht's:</b> Arbeitet als Gruppe! Verteilt die Rollen: <b>Lenker/in</b> (steuert die Figur), <b>Vorleser/in</b> (liest die Rätsel laut), <b>Schreiber/in</b> (notiert die Nummern auf dem Zettel) und <b>Prüfer/in</b> (sucht die Antwort im Infotext). Der Raum ist dunkel. Lauft mit der Figur in <b>alle vier Richtungen</b> (Pfeiltasten, WASD oder ▲◀▼▶) und leuchtet mit der Laterne <b>Ecken und die Rückseiten der Möbel</b> ab. Mit 🔍 (oder Leertaste) untersucht ihr Dinge. Manche verstecken eine <b>Schriftrolle mit einem Rätsel</b>: Wählt gemeinsam eine Antwort aus. Habt ihr alle Rätsel gelöst, öffnet die Tür. Der Torcode sind die <b>Nummern eurer Antworten</b> der Reihe nach. Die Burg sagt <b>nicht</b>, ob eine Antwort stimmt. Schaut gemeinsam in euren Texten nach!</div>
+ </div>
+
+ <div id="repair" class="hide"></div>
+
+ <div id="win" class="hide"><div class="big">🏰⚔️✨</div><h2 id="wt" style="color:var(--g)"></h2><p>Der Siegelcode stimmt. Die Kerkertür springt auf!</p><div class="cap" id="cap"></div><p class="chip" id="ws"></p><p>Vogt Gisbert: „Nein … mein schöner Plan!“<br><br>Geht leise zu eurem Lehrer und flüstert ihm den Namen des Turmverlieses und der befreiten Person zu. Verratet es keiner anderen Gruppe!</p></div>
+</div>
+
+<script>
+const MAX=3,KEY='burg-escape-mittelalter-v1';
+/* [Symbol, Name, Kapsel, gerettete Person, Figurfarbe] */
+const TEAMS=[['🦁','Löwen','ALPHA','Burgfräulein Elisabeth','#ff6a00'],['🦅','Adler','BETA','Ritter Konrad','#2e9bff'],['🐺','Wölfe','GAMMA','Spielmann Balduin','#35d07f'],['🐉','Drachen','DELTA','Knappe Lukas','#ff4fa3']];
+const QS=[
+ {n:'Zugbrücke',q:'Was führte über den tiefen Graben und wurde bei Gefahr mit schweren Ketten hochgezogen?',o:['Die Zugbrücke','Der Wehrgang','Der Bergfried','Der Burgbrunnen']},
+ {n:'Vorburg',q:'Was gab es in der Vorburg?',o:['Ställe, Scheunen und Werkstätten der Handwerker','Den großen Rittersaal','Den höchsten Turm der Burg','Das Wohngebäude des Burgherrn']},
+ {n:'Schießscharten',q:'Wie nennt man die kleinen Öffnungen in der Mauer, durch die Bogenschützen auf Feinde schossen?',o:['Schießscharten','Zinnen','Fallgitter','Palas']},
+ {n:'Palas',q:'Wie heißt das Wohngebäude des Burgherrn, in dem auch der Rittersaal lag?',o:['Palas','Bergfried','Vorburg','Ringmauer']},
+ {n:'Ständeordnung',q:'Wer stand an der Spitze der Ständeordnung?',o:['Der König und der Papst','Die Ritter und die Bauern','Die Mönche und die Pfarrer','Der Burgherr und der Knecht']},
+ {n:'Klerus',q:'Zu welchem Stand gehörten Bischöfe, Pfarrer und Mönche?',o:['Zum ersten Stand, dem Klerus','Zum zweiten Stand, dem Adel','Zum dritten Stand, den Bauern','Zu keinem Stand']},
+ {n:'Stadtluft macht frei',q:'Wann wurde ein unfreier Mensch in der Stadt zu einem freien Menschen?',o:['Nach einem Jahr in der Stadt','Schon nach einem Tag','Wenn er Ritter wurde','Nach zehn Jahren']},
+ {n:'Waid',q:'Woraus stellte man im Mittelalter die blaue Farbe her?',o:['Aus den Blättern der Waidpflanze','Aus blauen Steinen','Aus Heidelbeeren','Aus Fischschuppen']},
+ {n:'Krämerbrücke',q:'Über welchen Fluss wurde die Krämerbrücke in Erfurt gebaut?',o:['Über die Gera','Über den Rhein','Über die Elbe','Über die Donau']},
+ {n:'Krämer',q:'Warum heißt die Krämerbrücke so?',o:['Nach den Krämern, die dort Waren verkauften','Nach einem König namens Krämer','Weil sie aus Kramer-Stein gebaut ist','Nach dem Erbauer Kramer']}];
+const cpos=(t,i)=>(i*3+t)%4;
+const opts=(t,i)=>{const q=QS[i],c=cpos(t,i),w=q.o.slice(1),r=[];for(let k=0,j=0;k<4;k++)r.push(k===c?q.o[0]:w[j++]);return r};
+const tasks=t=>QS.map((q,i)=>({n:q.n,q:q.q,o:opts(t,i),ans:cpos(t,i)+1}));
+const code=t=>tasks(t).map(k=>k.ans%10).join('');
+
+/* Räume: it = [Typ, x, y, Breite, Höhe, Symbol, Name, Aufgabe (Zahl) oder Text (String) oder nichts = Zufallstext]. Welt: 150 x 100. Typen: tbl shf chs cab (fest) · rug dec sm (begehbar) */
+const ROOMS=[
+ {n:'Torhaus & Vorburg',f:0,c:3,col:'#c98a3d',v:'Vogt Gisbert: „Willkommen an meinem Tor, Knappen. Hier kommt niemand herein … oder heraus.“',
+  p:['Nur Stroh und Staub. Hier ist nichts Wichtiges.','Ein Zettel am Nagel: „Sucht nur weiter. Ich sehe euch.“ – Vogt Gisbert','Schriftrollen verstecken sich oft an Orten, die nicht danach aussehen.','Ein Kratzen im Stroh … nur eine Maus.','Leer. Jemand hat ein Kreuz in den Stein geritzt.'],
+  it:[['dec',18,3,12,9,'🛡️','Wappenschild'],['dec',62,3,12,9,'🔔','Torglocke','Die Glocke schwingt leise. Niemand hat sie berührt …'],['dec',105,3,12,9,'🔥','Fackelhalter'],
+  ['tbl',8,20,28,13,'⚒️','Werkbank des Schmieds'],['cab',50,18,14,10,'⛓️','Kettenschrank',0],['shf',84,17,30,8,'🌾','Strohlager'],['chs',118,26,18,10,'🧰','Werkzeugtruhe'],
+  ['rug',48,46,44,28,'','Strohhaufen'],['tbl',60,52,24,12,'🐴','Futtertrog am Stall',2],['cab',8,52,10,16,'🛢️','Wasserfass','Ein altes Fass. Es riecht nach Regenwasser.'],
+  ['chs',22,76,18,10,'📦','Verschlossene Kiste'],['sm',5,89,7,7,'📜','Zettel in der Ecke',1],['sm',136,88,7,7,'🕸️','Spinnennetz'],['cab',112,64,12,14,'🪣','Löscheimer'],['shf',100,82,30,8,'🏹','Pfeilregal']]},
+ {n:'Rittersaal im Palas',f:3,c:3,col:'#b04a4a',v:'Vogt Gisbert: „Der Rittersaal gehört jetzt mir. Setzt euch ruhig … wenn ihr könnt.“',
+  p:['Nichts als Staub. Irgendwo knistert ein Feuer.','Eine Nachricht: „Denkt ruhig nach …“','Leer. Nur eine einzelne Kerze liegt darin.','Eine Flamme flackert. Es bedeutet nichts. Oder doch?','Hier war schon jemand. Der Staub ist weggewischt.'],
+  it:[['dec',14,3,14,9,'🏰','Wandteppich mit Burg',0],['dec',60,3,22,9,'🪟','Buntes Fenster','Das Licht fällt bunt in den Saal. Auf der Scheibe steht mit dem Finger geschrieben: „Gisbert beobachtet euch.“'],['dec',112,3,12,9,'🚩','Banner'],
+  ['tbl',40,20,50,12,'🍖','Lange Festtafel'],['sm',50,36,8,8,'🪑','Stuhl des Burgherrn','Der Stuhl wackelt leise. Hier sitzt niemand … oder doch?'],['chs',110,22,22,12,'🔒','Kleiner Geldkasten',1],
+  ['rug',40,50,48,26,'','Teppich'],['tbl',14,50,18,12,'🕯️','Kerzentisch',2],['shf',8,76,32,8,'📚','Bücherregal'],['cab',100,70,14,16,'🏺','Tonvase'],
+  ['sm',5,89,7,7,'🕸️','Dunkle Ecke'],['chs',120,82,20,10,'🧳','Reisekiste'],['sm',137,17,7,7,'📜','Zettel am Rand']]},
+ {n:'Waidspeicher in Erfurt',f:6,c:2,col:'#4a6fd9',v:'Vogt Gisbert: „Hier stinkt es, Knappen. Waid ist nichts für feine Nasen!“',
+  p:['Nur ein paar Blätter und ein blauer Fleck.','Es riecht seltsam … besser nicht nachfragen.','Leer. Irgendwo plätschert etwas.','Ein Zettel: „Nicht öffnen!“ Darunter ist nichts.','Hier ist nichts. Oder?'],
+  it:[['dec',20,3,12,9,'🌿','Waidpflanzen'],['dec',66,3,14,9,'⚖️','Waage der Händler','Die Waage schwankt. Ein Waidjunker hat hier viel Geld verdient.'],['dec',112,3,12,9,'🔵','Blauer Farbfleck'],
+  ['cab',8,18,16,14,'🛢️','Fass mit Waid',0],['shf',40,17,34,8,'🗄️','Lagerregal',1],['chs',94,18,16,12,'🧱','Waidkugeln','Viele kleine getrocknete Kugeln. Das ist Waid – aber keine Antwort.'],
+  ['tbl',50,46,30,14,'🧪','Händlertisch'],['rug',48,66,40,22,'','Sackleinen'],['cab',8,56,12,18,'🛢️','Gärfass'],['shf',100,76,36,8,'🧴','Krugregal'],
+  ['sm',5,89,7,7,'🕷️','Etwas Krabbelndes','Eine Spinne! Ihr seid hier nicht allein.'],['chs',34,78,20,10,'📦','Stoffballen'],['sm',138,17,7,7,'🧤','Handschuh']]},
+ {n:'Haus auf der Krämerbrücke',f:8,c:2,col:'#d9a441',v:'Vogt Gisbert: „Die Brücke ist lang, der Weg zu den Gefangenen kurz. Ihr seid fast da!“',
+  p:['Leer. Ein Fingerabdruck aus Ruß.','Hier klebt ein Zettel: „Fast geschafft, Knappen …“','Nur Stoffreste. Einer davon zuckt.','Nichts zu finden. Irgendwo knarrt das Holz.','Ein Krug rollt von selbst davon.'],
+  it:[['dec',16,3,12,9,'🌉','Brückenbogen'],['dec',60,3,16,9,'👁️','Neugieriges Auge','Ein Auge blinkt in der Wand. Es sieht euch direkt an. Schnell weiter!'],['dec',108,3,12,9,'🔔','Warnglocke'],
+  ['cab',8,18,14,14,'🧵','Stoffballen',0],['tbl',36,20,30,12,'🧰','Krämerstand','Der Stand ist leer. Nur ein Fingerabdruck aus Ruß.'],['cab',84,18,18,12,'⚖️','Waage','Die Waage kippt ruckartig nach rechts. Zufall?'],
+  ['chs',112,22,22,12,'💎','Gewürztruhe',1],['rug',46,48,44,28,'','Teppich'],['tbl',10,56,20,12,'🏺','Tontöpfe'],['shf',44,82,40,8,'🕯️','Kerzenregal'],
+  ['cab',104,70,14,16,'🛢️','Wassertonne'],['sm',5,89,7,7,'📜','Zettel unter dem Tisch'],['chs',124,80,18,10,'📦','Warenkiste']]}
+];
+const MSG=['Vogt Gisbert: „Falscher Code! Die Wachen werden unruhig … Noch 2 Versuche!“','Vogt Gisbert: „ALARM! Die Wachen kommen! Nur noch EIN Versuch!“'];
+
+let st={team:0,name:'',t0:0,room:0,fx:14,fy:91,lives:MAX,wrongs:0,done:false,time:0,mode:'play',ans:[],found:[],parts:[],rq:null,rn:0,msg:'',good:false},clicks=0,modal=false,fr=0,dir="d";
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(st.mode==='hack')st.mode='repair';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s),show=(s,on)=>$(s).classList.toggle('hide',!on);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+/* ---------- Strichmännchen (Vogelperspektive, 4 Richtungen) ---------- */
+const W=150,H=100,FL=[5,16,145,96];
+const FIG=`<div class="fig dd" id="fig"><div class="fx" id="fx"></div><div class="fb"><svg viewBox="0 0 100 150" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><g class="lg a"><path d="M50 92L36 142"/></g><g class="lg b"><path d="M50 92L64 142"/></g><path d="M50 42V94"/><path d="M38 66H62" stroke-width="6" stroke="#c9a227"/><g class="ar a"><path d="M50 56L30 88"/><circle cx="26" cy="90" r="13" fill="#5e3d22" stroke="#c9a227" stroke-width="4"/></g><g class="ar b"><path d="M50 56L70 88"/><path d="M72 90L80 52" stroke="#d8dde3" stroke-width="5"/><path d="M66 78H82" stroke="#c9a227" stroke-width="5"/></g><path class="tk" d="M50 56L68 76L54 46"/><g class="hd"><circle cx="50" cy="24" r="19" fill="#3a2a1a"/><g class="fc" stroke="none" fill="currentColor"><circle cx="43" cy="24" r="2.6"/><circle cx="57" cy="24" r="2.6"/><path class="mo" d="M43 33Q50 39 57 33" fill="none" stroke="currentColor" stroke-width="4"/></g><path d="M30 20Q30 0 50 0Q70 0 70 20Q50 13 30 20Z" fill="currentColor" stroke="none"/><path d="M64 7Q82 -4 76 18" stroke-width="4"/></g></svg></div></div>`;
+let OB=[],P='',pt,wt,walk=0,idle=Date.now(),lt=0,ls=0;dir='d';
+const held={l:0,r:0,u:0,d:0},clr=()=>{held.l=held.r=held.u=held.d=0;walk=0;af()};
+const spawn=()=>{st.fx=14;st.fy=91};
+function af(){const f=$('#fig');if(!f)return;const d=P&&P!=='look'?'d':dir;
+ f.className='fig d'+d+(walk?' walk':'')+(P?' '+P:'');f.style.color=TEAMS[st.team][4];
+ $('#fx').textContent=({think:'💭',cheer:'✨',sad:'💧',look:'❓'})[P]||''}
+function pose(p,ms){clearTimeout(pt);P=p;af();if(p&&ms)pt=setTimeout(()=>{P='';af()},ms)}
+function build(){const R=ROOMS[st.room];
+ OB=R.it.map((a,i)=>({i,t:a[0],x:a[1],y:a[2],w:a[3],h:a[4],e:a[5],n:a[6],a:a[7]}));
+ OB.push({t:'door',x:143,y:40,w:7,h:18,e:st.room===3?'⛓️':'🚪',n:'Tür',door:1})}
+const hit=(x,y)=>OB.some(o=>!'dec rug sm door'.includes(o.t)&&x>o.x-2.4&&x<o.x+o.w+2.4&&y>o.y-.5&&y<o.y+o.h+1.8);
+function draw(){
+ build();const R=ROOMS[st.room];
+ let h=`<div class="wl"></div><div class="rl">RAUM ${st.room+1} · ${R.n}</div>`;
+ OB.forEach(o=>{let bd='',gl='';
+  if(typeof o.a==='number'){const i=R.f+o.a;if(st.ans[i])bd='<span class="bd">✅</span>';else if(st.found[i]){bd='<span class="bd">❗</span>';gl=' glow'}}
+  const s=Math.max(3.2,Math.min(o.w,o.h)*.42);
+  h+=`<div class="ob ${o.t}${gl}" style="left:${o.x/W*100}%;top:${o.y/H*100}%;width:${o.w/W*100}%;height:${o.h/H*100}%;z-index:${o.t==='rug'?1:Math.round(o.y+o.h)};--s:${s}cqw">${bd}${o.e}</div>`});
+ h+=FIG+'<div id="dark"></div>';
+ const sc=$('#scene');sc.innerHTML=h;sc.style.setProperty('--rc',R.col);
+ $('#roomc').textContent='Raum '+(st.room+1)+'/4: '+R.n;
+ $('#lives').textContent='Mut: '+'🛡️'.repeat(Math.max(0,st.lives));
+ const s=$('#say');s.textContent=st.msg||'';s.classList.toggle('good',!!st.good);
+ af();updatePos();
+}
+const dist=o=>Math.hypot(Math.max(o.x-st.fx,0,st.fx-(o.x+o.w)),Math.max(o.y-st.fy,0,st.fy-(o.y+o.h)));
+function near(){let b=null,bd=5.5;OB.forEach(o=>{if(o.t==='rug')return;const d=dist(o);if(d<bd){bd=d;b=o}});return b}
+function updatePos(){
+ const f=$('#fig');if(!f)return;
+ f.style.left=st.fx/W*100+'%';f.style.top=st.fy/H*100+'%';f.style.zIndex=Math.round(st.fy);
+ $('#dark').style.background=`radial-gradient(ellipse 14% 21% at ${st.fx/W*100}% ${(st.fy-7)/H*100}%,rgba(2,6,10,0) 30%,rgba(2,6,10,.97) 100%)`;
+ const n=near(),b=$('#act');b.disabled=!n;b.textContent=n?(n.door?(st.room===3?'🔐 Kerker':'🚪 Tür'):'🔍 Untersuchen'):'🔍 …';
+}
+function tick(t){
+ const dt=Math.min(40,t-lt);lt=t;
+ if(st.t0>0&&!modal&&st.mode==='play'&&!st.done&&$('#fig')){
+  const dx=held.r-held.l,dy=held.d-held.u;
+  if(dx||dy){
+   const n=Math.hypot(dx,dy),s=.04*dt,ox=st.fx,oy=st.fy;
+   const nx=Math.min(FL[2],Math.max(FL[0],ox+dx/n*s));if(!hit(nx,oy))st.fx=nx;
+   const ny=Math.min(FL[3],Math.max(FL[1],oy+dy/n*s));if(!hit(st.fx,ny))st.fy=ny;
+   dir=Math.abs(dx)>=Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u');idle=Date.now();
+   if(st.fx!==ox||st.fy!==oy){
+    walk=1;clearTimeout(pt);P='';af();updatePos();
+    if(st.msg){st.msg='';st.good=false;$('#say').textContent=''}
+    if(t-ls>260){ls=t;sfx.step()}
+    clearTimeout(wt);wt=setTimeout(()=>{walk=0;af();save()},140)
+   }else af()}}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+setInterval(()=>{if(!walk&&!P&&!modal&&st.t0>0&&st.mode==='play'&&!st.done&&$('#fig')&&Date.now()-idle>3500&&Math.random()<.45){pose(Math.random()<.5?'think':'look',2600);idle=Date.now()}},1000);
+function act(){
+ if(modal||st.mode!=='play'||st.done||!st.t0)return;
+ const o=near();if(!o)return;const R=ROOMS[st.room];
+ if(o.door){openDoor();return}
+ if(typeof o.a==='number'){const i=R.f+o.a;st.found[i]=true;save();sfx.ping();openTask(i,o);return}
+ const t=typeof o.a==='string'?o.a:R.p[(o.i*3+st.room)%R.p.length];
+ sfx.crack();openM(`<div class="th">🔍 ${o.n}</div><p>${t}</p><button data-act="close">Weiter suchen</button>`);
+}
+const KM={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'u',w:'u',ArrowDown:'d',s:'d'};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&modal&&!$('#hk').classList.contains('ov2')){closeM();return}
+ if(modal||st.mode!=='play'||st.done||!st.t0)return;
+ const k=KM[e.key];
+ if(k){e.preventDefault();held[k]=1}
+ else if(e.key===' '||e.key==='e'||e.key==='Enter'){e.preventDefault();act()}
+});
+document.addEventListener('keyup',e=>{const k=KM[e.key];if(k)held[k]=0});
+document.querySelectorAll('#dp button').forEach(b=>{const k=b.dataset.d;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();held[k]=1});
+ ['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>{held[k]=0}))});
+$('#act').addEventListener('click',act);
+
+/* ---------- Fenster ---------- */
+function openM(html){modal=true;clr();$('#modal').innerHTML='<div class="box">'+html+'</div>';show('#modal',1);const i=$('#modal input');if(i)setTimeout(()=>i.focus(),50)}
+function closeM(){modal=false;show('#modal',0);clearTimeout(pt);P='';idle=Date.now();if(st.mode==='play'&&!st.done)draw()}
+function openTask(i,o){
+ const T=tasks(st.team)[i];
+ openM(`<div class="th">${o.e} ${o.n}: Schriftrolle gefunden!</div><div class="th" style="margin-top:6px">RÄTSEL ${i+1}: ${T.n}${st.ans[i]?' ✓ Nr. '+st.ans[i]+' gewählt':''}</div><div class="q">${T.q}</div>${T.o.map((x,k)=>`<button class="alt" style="display:block;width:100%;text-align:left;margin:6px 0;${st.ans[i]==k+1?'border-color:var(--g);color:var(--g)':''}" data-act="pick" data-i="${i}" data-v="${k+1}"><b>${k+1}</b> · ${x}</button>`).join('')}<p style="color:var(--m);font-size:14px">Einigt euch in der Gruppe und schreibt die Nummer auf euren Zettel!</p><button class="alt" data-act="close">Schließen</button>`);pose('think');
+}
+function openDoor(){
+ const R=ROOMS[st.room],last=st.room===3;
+ const cnt=Array.from({length:R.c},(_,k)=>st.ans[R.f+k]).filter(Boolean).length;
+ if(cnt<R.c){openM(`<div class="th">🔒 VERRIEGELT</div><p>Ihr habt erst <b>${cnt} von ${R.c}</b> Schriftrollen gelöst. Sucht weiter im Raum!</p><button data-act="close">OK</button>`);return}
+ const n=last?10:R.c;
+ const info=last?`Der Siegelcode hat <b>10 Ziffern</b>: die Nummern aller 10 Antworten, der Reihe nach.<br>Aus den Räumen davor wisst ihr schon: <b style="color:var(--g)">${st.parts.slice(0,3).join(' ')}</b>`:`Der Torcode hat <b>${n} Ziffern</b>: die Nummern eurer Antworten aus diesem Raum, der Reihe nach.`;
+ openM(`<div class="th">${last?'🔐 KERKERTÜR':'🚪 TORCODE'}</div><p>${info}</p><p><label><input type="checkbox" id="sure" style="width:22px;height:22px;vertical-align:middle"> Wir haben alles gemeinsam besprochen und im Text nachgeschaut.</label></p><div class="row"><input id="min" inputmode="numeric" pattern="[0-9]*" maxlength="${n}" placeholder="${'·'.repeat(n)}" style="letter-spacing:.25em;text-align:center"><button data-act="door">${last?'Kerker öffnen':'Tür öffnen'}</button><button class="alt" data-act="close">Zurück</button></div><div id="mmsg"></div>`);
+}
+$('#modal').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const a=b.dataset.act;
+ if(a==='close')closeM();
+ if(a==='pick'){st.ans[+b.dataset.i]=b.dataset.v;save();sfx.ping();closeM();pose('cheer',1800)}
+ if(a==='door')tryDoor();
+});
+$('#modal').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#modal button[data-act="save"],#modal button[data-act="door"]');if(b)b.click()}});
+
+function tryDoor(){
+ const R=ROOMS[st.room],last=st.room===3;
+ if(!$('#sure').checked){$('#mmsg').textContent='Besprecht erst alles gemeinsam und setzt den Haken!';return}
+ const v=$('#min').value.trim(),full=code(st.team);
+ const need=last?full:full.slice(R.f,R.f+R.c);
+ if(v===need){
+  sfx.ok();
+  if(last){st.done=true;st.time=Math.floor((Date.now()-st.t0)/1000);sfx.win();save();closeM();view();return}
+  st.parts[st.room]=need;st.room++;spawn();st.msg='';st.good=false;save();closeM();enter(st.room);return}
+ st.lives--;st.wrongs++;sfx.wrong();
+ if(st.lives<=0){st.msg='';save();closeM();hack();return}
+ st.msg=MSG[st.lives===2?0:1];st.good=false;save();closeM();pose('sad',2200);lvl();flash();
+}
+function flash(){document.body.classList.add('gl');gLines(5);setTimeout(()=>document.body.classList.remove('gl'),1600)}
+
+/* ---------- Kapsel betreten ---------- */
+function enter(r){
+ modal=true;sfx.hiss();const R=ROOMS[r],h=$('#hk');
+ h.className='ov2 ok';h.style.background='#000';
+ h.innerHTML=`<div class="hkt" style="color:var(--a);animation:none">RAUM ${r+1} / 4</div><div id="hkl"></div>`;
+ const L=['> Die schwere Tür fällt ins Schloss …','> Die Fackeln sind erloschen …','> Es ist stockdunkel. Nur eure Laterne leuchtet.','> Ort: '+R.n,R.v];
+ L.forEach((t,i)=>setTimeout(()=>{const d=document.createElement('div');d.textContent=t;if(i===4)d.style.color='var(--r)';$('#hkl').appendChild(d);sfx.crack()},500+i*800));
+ setTimeout(()=>{h.style.background='';show('#hk',0);modal=false;draw();pose('cheer',1800);const s=$('#scene');s.classList.add('fl');setTimeout(()=>s.classList.remove('fl'),1500)},500+L.length*800+900);
+}
+
+/* ---------- Hack & Reparatur ---------- */
+const gLines=n=>{for(let i=0;i<n;i++){const e=document.createElement('div'),y=Math.random()*100,c=['#e8c872','#d9534f','#f0a030'][i%3];e.style.cssText=`position:fixed;left:0;right:0;top:${y}%;height:${1+Math.random()*3}px;background:${c};opacity:.8;z-index:97;pointer-events:none;box-shadow:0 0 8px ${c}`;document.body.appendChild(e);let k=0;const t=setInterval(()=>{k++;e.style.left=(Math.random()*40-20)+'%';e.style.right=(Math.random()*40-20)+'%';e.style.top=(y+Math.random()*6-3)+'%';e.style.opacity=Math.random()<.3?.1:.8;if(k>8){clearInterval(t);e.remove()}},70)}};
+function hack(){
+ sfx.alarm();st.mode='hack';modal=true;save();
+ const h=$('#hk');h.className='ov2';h.style.background='';
+ h.innerHTML='<div class="hkt">⚠ ALARM! DIE WACHEN KOMMEN! ⚠</div><div id="hkl"></div><div class="hkm">Vogt Gisbert: „Ergreift sie! Ab ins Verlies!“</div>';
+ document.body.classList.add('hk');
+ const bad=['HORN ✗','TOR ✗','WACHE ✗','RIEGEL ✗','GITTER ✗','KETTE ✗'];let k=0;
+ const ti=setInterval(()=>{const l=document.createElement('div');l.textContent='🔔 ALARM · '+bad[k%6]+' ⚔⛓🔔⚔⛓🔔';$('#hkl').appendChild(l);while($('#hkl').children.length>14)$('#hkl').firstChild.remove();k++;if(k%12===0)gLines(6)},120);
+ setTimeout(()=>{clearInterval(ti);document.body.classList.remove('hk');show('#hk',0);modal=false;st.mode='repair';st.rq=null;save();view()},7000);
+}
+function mkRep(){st.rq=[...Array(10).keys()].sort(()=>Math.random()-.5).slice(0,4);st.rn=0;save()}
+function renderRep(){
+ if(!st.rq)mkRep();const n=st.rn,p=n*25,T=n<4?tasks(st.team)[st.rq[n]]:null;
+ $('#repair').innerHTML=`<h2 style="color:var(--r)">⛓ AUS DEM VERLIES AUSBRECHEN</h2><p>Die Wachen haben euch erwischt! Beantwortet 4 Fragen, um das Schloss zu knacken. Diesmal sagt euch die Burg sofort, ob es stimmt.</p><div class="temp"><i style="width:${p}%"></i></div><p style="color:var(--a)">Schloss geknackt: ${p}%</p>${T?`<div class="tk"><div class="th">FRAGE ${n+1} / 4</div><div class="q">${T.q}</div>${T.o.map((x,k)=>`<button class="alt" style="display:block;width:100%;text-align:left;margin:6px 0" data-r="${k+1}">${x}</button>`).join('')}<div id="rmsg"></div></div>`:''}`;
+}
+function repGo(v){
+ const T=tasks(st.team)[st.rq[st.rn]];
+ if(+v===T.ans){sfx.ok();st.rn++;save();if(st.rn>=4){renderRep();boot()}else renderRep()}
+ else{sfx.bad();$('#rmsg').textContent='✗ Falsch! Schaut im Text nach und versucht es noch einmal.';document.body.classList.add('gl');setTimeout(()=>document.body.classList.remove('gl'),1600)}
+}
+$('#repair').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)repGo(b.dataset.r)});
+function boot(){
+ sfx.fix();modal=true;
+ const h=$('#hk');h.className='ov2 ok';h.style.background='';h.innerHTML='<div class="hkt" style="color:var(--g);animation:none">AUSBRUCH GEGLÜCKT</div><div id="hkl"></div>';
+ document.body.classList.remove('dmg');
+ const L2=['> Das Schloss ist geknackt','> Die Wachen sind abgelenkt','> Die Fackeln brennen wieder','> Ihr habt noch ein Schild: 1 Leben','> Weiter, Knappen!'];
+ L2.forEach((t,i)=>setTimeout(()=>{$('#hkl').innerHTML+='<div>'+t+'</div>';sfx.crack()},500+i*650));
+ setTimeout(()=>{show('#hk',0);modal=false;st.mode='play';st.lives=1;st.rq=null;st.msg='Vogt Gisbert: „Das war knapp … aber ihr habt nur noch EIN Leben!“';st.good=false;save();view()},500+L2.length*650+600);
+}
+
+/* ---------- View ---------- */
+function lvl(){const b=document.body.classList,pl=st.mode==='play'&&!st.done&&st.t0>0;
+ b.toggle('dmg',st.mode==='repair'&&!st.done);b.toggle('l1',pl&&st.lives===2);b.toggle('l2',pl&&st.lives===1)}
+function view(){
+ const s=st.t0>0;
+ show('#intro',!s);show('#main',s&&!st.done&&st.mode==='play');show('#repair',s&&!st.done&&st.mode==='repair');show('#win',st.done);show('#clock',s);show('#o2',s);
+ lvl();
+ if(s&&!st.done&&st.mode==='play')draw();
+ if(s&&!st.done&&st.mode==='repair')renderRep();
+ if(st.done){const T=TEAMS[st.team];$('#wt').textContent='Gerettet, '+(st.name||'Crew')+'!';
+  $('#cap').innerHTML=`<h2>🗝️ Turmverlies ${T[2]}</h2><p>Die Kerkertür öffnet sich. Dort sitzt: <b>${T[3]}</b>. Befreit!</p><p>Burg Falkenstein ist wieder sicher.</p>`;
+  $('#ws').textContent='⏱ '+fmt(st.time)+' · falsche Codes: '+st.wrongs}
+}
+setInterval(()=>{if(st.t0&&!st.done){const s=Math.floor((Date.now()-st.t0)/1000);$('#clock').textContent='⏱ '+fmt(s);const o=Math.max(5,Math.round(100-s/1200*95));$('#o2').textContent='🔥 Fackel '+o+'%';$('#o2').classList.toggle('lowo',o<35)}},500);
+
+/* ---------- Intro ---------- */
+const L=[['> Eine Schriftrolle wird entrollt ...',''],['> ACHTUNG: Der Vogt hat die Burg besetzt!','a'],['> Burg Falkenstein: ERSTÜRMT','a'],['> Ein Brief von Vogt Gisbert:',''],['„Ich habe Burg Falkenstein erobert und eure Freunde eingesperrt. Ihr müsst durch vier dunkle Räume bis zum Kerker. In jedem Raum habe ich Schriftrollen mit Rätseln versteckt. Gebt ihr dreimal einen falschen Code ein, rufe ich die Wachen!“','r'],['> Die Fackeln brennen nieder. Beeilt euch, Knappen!','a']];
+let li=0;
+function next(){if(st.t0>0)return;const t=$('#term');if(li>=L.length){$('#ask').classList.remove('hide');return}
+ const d=document.createElement('div');d.className='l '+L[li][1];d.textContent=L[li][0];t.appendChild(d);sfx.crack();li++;if(li===2||li===4)gLines(4);setTimeout(next,1000)}
+$('#tap').onclick=function(){this.remove();gLines(6);next()};
+$('#teams').innerHTML=TEAMS.map((t,i)=>`<button data-i="${i}" style="margin:6px 6px 0 0;border-color:${t[4]};color:${t[4]}">${t[0]} ${t[1]}</button>`).join('');
+$('#teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+ Object.assign(st,{team:i,name:TEAMS[i][1],t0:Date.now(),room:0,fx:14,fy:91,lives:MAX,wrongs:0,done:false,time:0,mode:'play',ans:Array(10).fill(''),found:Array(10).fill(false),parts:[],rq:null,rn:0,msg:'',good:false});
+ save();sfx.intro();view();enter(0)};
+document.addEventListener('click',()=>{sfx.start();$('#snd').classList.remove('hide')},{once:true});
+$('#snd').onclick=e=>{e.stopPropagation();$('#snd').textContent=sfx.toggle()?'🔊':'🔇'};
+setInterval(()=>{if(st.t0>0)return;const e=Math.random()<.5?$('#h'):$('#term');e.classList.add('gt');setTimeout(()=>e.classList.remove('gt'),150)},3000);
+let ct;$('#h').onclick=()=>{clearTimeout(ct);ct=setTimeout(()=>clicks=0,3000);if(++clicks>=5){clicks=0;try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+
+/* ---------- Sound ---------- */
+const sfx=(()=>{let c,mg,dg,on=true,drone=false;
+ const init=()=>{if(c)return c;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;c=new A();mg=c.createGain();mg.gain.value=.9;mg.connect(c.destination);return c};
+ const tone=(f,d,v,type,t,f2)=>{if(!c||!on)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(g);g.connect(mg);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05)};
+ const noise=(d,v,t,fq)=>{if(!c||!on)return;const n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),g=c.createGain(),h=c.createBiquadFilter();h.type='bandpass';h.frequency.value=fq||1800;s.buffer=b;s.connect(h);h.connect(g);g.connect(mg);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.start(t)};
+ const now=()=>c?c.currentTime:0;
+ return{
+  start(){const x=init();if(!x)return;x.resume&&x.resume();if(!drone){drone=true;dg=c.createGain();dg.gain.value=.05;dg.connect(mg);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=240;lp.connect(dg);[55,55.4,77.8].forEach(f=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start()});const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=.15;lg.gain.value=60;lf.connect(lg);lg.connect(lp.frequency);lf.start()}},
+  intro(){if(!c)return;tone(60,1.6,.3,'sine',now()+.1,26)},
+  hiss(){if(!c)return;const t=now();noise(1.4,.12,t,3000);tone(70,1.2,.25,'sine',t+1.2,30)},
+  crack(){tone(700,.04,.03,'sine',now())},
+  step(){tone(150,.05,.05,'square',now(),90)},
+  ping(){const t=now();tone(880,.12,.05,'sine',t);tone(1320,.2,.04,'sine',t+.08)},
+  ok(){const t=now();[392,523,659].forEach((f,i)=>tone(f,.25,.1,'triangle',t+i*.1))},
+  wrong(){tone(130,.6,.2,'sawtooth',now(),55)},
+  bad(){tone(160,.3,.15,'square',now(),90)},
+  alarm(){const t=now();for(let i=0;i<14;i++)tone(i%2?560:820,.5,.12,'sawtooth',t+i*.5,i%2?820:560);tone(50,3,.4,'sine',t,22)},
+  fix(){const t=now();[262,330,392,523,659,784].forEach((f,i)=>tone(f,.45,.1,'triangle',t+i*.55))},
+  win(){const t=now();[523,659,784,1047,1319].forEach((f,i)=>tone(f,.5,.12,'triangle',t+i*.14));tone(1568,1.2,.07,'sine',t+.8);if(dg)dg.gain.value=0},
+  toggle(){on=!on;if(dg)dg.gain.value=on?.05:0;return on}}})();
+view();
+</script></body></html>
